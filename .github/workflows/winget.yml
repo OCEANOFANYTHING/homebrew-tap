@@ -12,6 +12,7 @@ permissions:
 jobs:
   test:
     runs-on: windows-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -33,12 +34,20 @@ jobs:
           $check = winget validate --manifest $dir --disable-interactivity
           $check
           if (-not ($check -match 'validation succeeded')) { throw 'not valid' }
+          # A local manifest keeps the internet mark, so Windows asks before running an unsigned
+          # installer and nobody can answer here. Microsoft's own sandbox test sets this too.
+          $policy = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Associations'
+          New-Item $policy -Force | Out-Null
+          Set-ItemProperty $policy -Name ModRiskFileTypes -Value '.exe;.msi'
           winget install --manifest $dir --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw "install failed: $LASTEXITCODE" }
           $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:LOCALAPPDATA\Microsoft\WinGet", "$env:ProgramFiles\WinGet", "$env:ProgramFiles\ShoutingToad" -Recurse -Filter '${{ matrix.run }}' -ErrorAction SilentlyContinue | Select-Object -First 1
           & $exe.FullName --version
           if ($LASTEXITCODE -ne 0) { throw 'did not run' }
-          winget list --disable-interactivity | Select-String 'Toad|Bowerbird|sysview'
+          $listed = winget list --accept-source-agreements --disable-interactivity | Select-String 'Toad|Bowerbird|sysview'
+          if (-not $listed) { throw 'not listed as installed' }
+          $listed
+          exit 0
       - uses: actions/upload-artifact@v4
         with:
           name: winget-${{ matrix.tool }}
