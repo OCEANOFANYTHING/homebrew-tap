@@ -1,0 +1,15 @@
+# Weekly: fails (and GitHub emails the owner) when a tool ships a dependency with a known vulnerability.
+name: Vulnerability check
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 audit.py
