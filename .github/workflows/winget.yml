@@ -1,0 +1,42 @@
+name: winget manifests
+
+# Writes the winget manifests for each tool's latest release and installs from them.
+on:
+  workflow_dispatch:
+  push:
+    paths: [winget.py, .github/workflows/winget.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tool: ShoutingToad, run: 'shouting-toad.com' }
+          - { tool: FussyBowerbird, run: 'fussybowerbird.exe' }
+          - { tool: sysview, run: 'sysview.exe' }
+    steps:
+      - uses: actions/checkout@v5
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          winget settings --enable LocalManifestFiles
+          $dir = python winget.py ${{ matrix.tool }} out
+          Get-ChildItem $dir | ForEach-Object { "--- $_"; Get-Content $_ }
+          winget validate --manifest $dir --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw 'not valid' }
+          winget install --manifest $dir --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "install failed: $LASTEXITCODE" }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:LOCALAPPDATA\Microsoft\WinGet", "$env:ProgramFiles\WinGet", "$env:ProgramFiles\ShoutingToad" -Recurse -Filter '${{ matrix.run }}' -ErrorAction SilentlyContinue | Select-Object -First 1
+          & $exe.FullName --version
+          if ($LASTEXITCODE -ne 0) { throw 'did not run' }
+          winget list --disable-interactivity | Select-String 'Toad|Bowerbird|sysview'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winget-${{ matrix.tool }}
+          path: out
