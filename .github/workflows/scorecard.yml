@@ -14,4 +14,5 @@ jobs:
     steps:
       - env:
           GITHUB_AUTH_TOKEN: ${{ github.token }}
-        run: docker run --rm -e GITHUB_AUTH_TOKEN gcr.io/openssf/scorecard:stable --repo=github.com/${{ matrix.repo }} --show-details --format=json | tee score.json | jq -r '"SCORE \(.repo.name) \(.score)", (.checks[] | "CHECK \(.score) \(.name): \(.reason)", (select(.score < 8) | (.details // [])[:6][] | "   \(.)"))'
+        run: |
+          docker run --rm -e GITHUB_AUTH_TOKEN gcr.io/openssf/scorecard:stable --repo=github.com/${{ matrix.repo }} --show-details --format=json | tee score.json | jq -r '"SCORE \(.repo.name) \(.score)", (.checks[] | "CHECK \(.score) \(.name): \(.reason)", (select(.score < 8) | (.details // [])[:6][] | "   \(.)"))'
