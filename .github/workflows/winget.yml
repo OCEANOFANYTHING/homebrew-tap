@@ -28,8 +28,11 @@ jobs:
           winget settings --enable LocalManifestFiles
           $dir = python winget.py ${{ matrix.tool }} out
           Get-ChildItem $dir | ForEach-Object { "--- $_"; Get-Content $_ }
-          winget validate --manifest $dir --disable-interactivity
-          if ($LASTEXITCODE -ne 0) { throw 'not valid' }
+          winget --version
+          # Exits non-zero for warnings too
+          $check = winget validate --manifest $dir --disable-interactivity
+          $check
+          if (-not ($check -match 'validation succeeded')) { throw 'not valid' }
           winget install --manifest $dir --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw "install failed: $LASTEXITCODE" }
           $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:LOCALAPPDATA\Microsoft\WinGet", "$env:ProgramFiles\WinGet", "$env:ProgramFiles\ShoutingToad" -Recurse -Filter '${{ matrix.run }}' -ErrorAction SilentlyContinue | Select-Object -First 1
