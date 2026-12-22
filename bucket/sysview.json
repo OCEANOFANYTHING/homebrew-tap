@@ -1,0 +1,23 @@
+{
+    "version": "0.5.1",
+    "description": "System stats in the terminal, a web dashboard and Prometheus metrics",
+    "homepage": "https://oceanofanything.github.io/sysview/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.1/sysview-windows-x86_64.exe#/sysview.exe",
+            "hash": "f78d684ffe7bf768047775feef08ff3be7ed17fb3c991a722e45cfdd8f924cd0"
+        }
+    },
+    "bin": "sysview.exe",
+    "checkver": {
+        "github": "https://github.com/OCEANOFANYTHING/sysview"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/OCEANOFANYTHING/sysview/releases/download/v$version/sysview-windows-x86_64.exe#/sysview.exe"
+            }
+        }
+    }
+}
