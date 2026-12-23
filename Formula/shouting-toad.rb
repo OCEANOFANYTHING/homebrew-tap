@@ -1,24 +1,24 @@
 class ShoutingToad < Formula
   desc "SEO crawler that audits websites, as a desktop app and a command"
   homepage "https://ndcompany.in/open-source/shoutingtoad"
-  version "1.2.0"
+  version "1.3.0"
   license "AGPL-3.0-or-later"
 
   on_macos do
     on_arm do
-      url "https://github.com/NDcompany/ShoutingToad/releases/download/v1.2.0/shouting-toad-aarch64-apple-darwin.tar.gz"
-      sha256 "93e4141454540401a65907cd262476ebabde801b8881ee7d6ae7d47c37d5afdb"
+      url "https://github.com/NDcompany/ShoutingToad/releases/download/v1.3.0/shouting-toad-aarch64-apple-darwin.tar.gz"
+      sha256 "071b641ee1a5b0ebc929070edd3fc8b93a8f1181ae302490e11bd707a917401c"
     end
     on_intel do
-      url "https://github.com/NDcompany/ShoutingToad/releases/download/v1.2.0/shouting-toad-x86_64-apple-darwin.tar.gz"
-      sha256 "508feaf4bc96ef4a6582676e162cc88bba21e250e6273939d2156c418d46cd89"
+      url "https://github.com/NDcompany/ShoutingToad/releases/download/v1.3.0/shouting-toad-x86_64-apple-darwin.tar.gz"
+      sha256 "3d6951c7b65a0487449810b5a99cf6df701e4dc83299c026fc5ad3254039d726"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/NDcompany/ShoutingToad/releases/download/v1.2.0/shouting-toad-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1044ed337a878888ebdee600ae52012fd3183e2990de46004968df573211e8f9"
+      url "https://github.com/NDcompany/ShoutingToad/releases/download/v1.3.0/shouting-toad-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "7ab8bdd9494ea788d69c6e385c3536059dee1d2b8da8a2978fc0f8874ab174d3"
     end
   end
 
