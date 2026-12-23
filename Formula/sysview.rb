@@ -1,28 +1,28 @@
 class Sysview < Formula
   desc "System stats in the terminal, a web dashboard and Prometheus metrics"
   homepage "https://oceanofanything.github.io/sysview/"
-  version "0.5.1"
+  version "0.5.2"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.1/sysview-mac-universal"
-      sha256 "9c409fe2808a6cb24d6104b13534a76842a484732ba549b076b58c61064bbeb3"
+      url "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.2/sysview-mac-universal"
+      sha256 "e0dcced5ea77dbce29e41957417cc9677d0b5aa7af61c1c77fc06fe5584c8c69"
     end
     on_intel do
-      url "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.1/sysview-mac-universal"
-      sha256 "9c409fe2808a6cb24d6104b13534a76842a484732ba549b076b58c61064bbeb3"
+      url "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.2/sysview-mac-universal"
+      sha256 "e0dcced5ea77dbce29e41957417cc9677d0b5aa7af61c1c77fc06fe5584c8c69"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.1/sysview-linux-aarch64-musl"
-      sha256 "c07c6c1d8c75202a37c31b84aff5d2c374753752c88a86cbd61a168da8c67994"
+      url "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.2/sysview-linux-aarch64-musl"
+      sha256 "c61c887a106ad61d06bf91f7e327757dd37d6e74d163a7c13b09ad1593c01fde"
     end
     on_intel do
-      url "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.1/sysview-linux-x86_64-musl"
-      sha256 "a1988d61b32050315140a737c58fcd77df89fa63b28bda8a469a865582322619"
+      url "https://github.com/OCEANOFANYTHING/sysview/releases/download/v0.5.2/sysview-linux-x86_64-musl"
+      sha256 "a358d9b1727ce6356f2312011e3a4f1921b00a9f2a91636f99d56338c9db4b16"
     end
   end
 
