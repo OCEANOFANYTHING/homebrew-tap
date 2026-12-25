@@ -1,12 +1,12 @@
 {
-    "version": "1.4.0",
+    "version": "1.4.1",
     "description": "SEO crawler that audits websites, as a desktop app and a command",
     "homepage": "https://ndcompany.in/open-source/shoutingtoad",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/NDcompany/ShoutingToad/releases/download/v1.4.0/shouting-toad-x86_64-pc-windows-msvc.zip",
-            "hash": "0c07deb75ae22b3100c54ab1f675e867c909e383430e2c61b1cbf51a3e270843"
+            "url": "https://github.com/NDcompany/ShoutingToad/releases/download/v1.4.1/shouting-toad-x86_64-pc-windows-msvc.zip",
+            "hash": "0feda45413d33c7bc002c98c66314e206f92670d9cc8d4bce907e800d6fa2d27"
         }
     },
     "bin": [
